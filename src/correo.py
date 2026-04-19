@@ -18,3 +18,13 @@ class Correo:
     def marcar_como_leido(self) -> None:
         self.leido = True
 
+    def __str__(self):
+        destinatarios = ", ".join([c.direccion_correo for c in self.destinatarios])
+        estado = "Leído" if self.leido else "No leído"
+        return (
+            f"Asunto: {self.asunto}\n"
+            f"De: {self.remitente}\n"
+            f"Para: {destinatarios}\n"
+            f"Mensaje: {self.mensaje}\n"
+            f"Estado: {estado}\n"
+        )
